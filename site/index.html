@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vibe Coding – Vibe Coder en gardant le contrôle | Bobo-Dioulasso</title>
+    <meta name="description" content="Formation Vibe Coding à Bobo-Dioulasso : apprends à créer avec l'IA, maîtriser les fondamentaux du développement web et garder le contrôle sur ton code. Janvier 2027, 30 heures, 25 places." />
+    <meta property="og:title" content="Vibe Coding – Vibe Coder en gardant le contrôle" />
+    <meta property="og:description" content="Maîtrise les fondamentaux du développement web et apprends à piloter l'intelligence artificielle pour concevoir tes propres applications. Bobo-Dioulasso, janvier 2027." />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#F6F8FC" />
+    <script>
+      // Applique le thème enregistré avant le premier rendu (clair par défaut).
+      (function () {
+        try {
+          var theme = localStorage.getItem('vibe-theme') || 'light';
+          if (theme === 'dark') document.documentElement.classList.add('dark');
+          document.documentElement.style.colorScheme = theme;
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body class="bg-bg text-text antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

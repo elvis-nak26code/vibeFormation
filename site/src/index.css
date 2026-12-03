@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- Thème clair (par défaut) ---------- */
+:root {
+  --bg: 246 248 252;
+  --bg2: 237 242 250;
+  --card: 255 255 255;
+  --text: 11 18 32;
+  --muted: 80 96 122;
+  --line: 15 23 42;
+  --electric: 11 99 229;
+  --cyan: 8 145 178;
+  --hero-glow-a: rgba(22, 119, 255, 0.14);
+  --hero-glow-b: rgba(8, 145, 178, 0.10);
+  --grid-line: rgba(15, 23, 42, 0.06);
+  --card-shadow: 0 10px 30px rgba(2, 6, 23, 0.08);
+  color-scheme: light;
+}
+
+/* ---------- Thème sombre (secondaire) ---------- */
+.dark {
+  --bg: 8 11 20;
+  --bg2: 16 23 39;
+  --card: 21 30 48;
+  --text: 245 247 252;
+  --muted: 164 174 192;
+  --line: 255 255 255;
+  --electric: 22 119 255;
+  --cyan: 56 213 255;
+  --hero-glow-a: rgba(22, 119, 255, 0.25);
+  --hero-glow-b: rgba(56, 213, 255, 0.18);
+  --grid-line: rgba(255, 255, 255, 0.04);
+  --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+
+html { scroll-behavior: smooth; }
+body { background-color: rgb(var(--bg)); }
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+  .section { @apply py-20 sm:py-24 lg:py-28; }
+  .section-title { @apply font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-text; }
+  .section-sub { @apply mt-4 max-w-2xl text-base sm:text-lg text-muted; }
+  .glass { @apply bg-card/60 backdrop-blur-xl border border-line/10; }
+  .card { @apply rounded-2xl border border-line/10 bg-card/70 backdrop-blur-sm; box-shadow: var(--card-shadow); }
+  .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-electric px-6 py-3 font-semibold text-white transition hover:brightness-110 hover:shadow-glow focus:outline-none focus:ring-2 focus:ring-cyan/60 disabled:opacity-60 disabled:cursor-not-allowed; }
+  .btn-secondary { @apply inline-flex items-center justify-center gap-2 rounded-xl border border-line/15 bg-line/5 px-6 py-3 font-semibold text-text transition hover:bg-line/10 hover:border-cyan/40 focus:outline-none focus:ring-2 focus:ring-cyan/40; }
+  .btn-danger { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-red-500/90 px-4 py-2.5 font-semibold text-white transition hover:bg-red-500; }
+  .input { @apply w-full rounded-xl border border-line/10 bg-bg2/80 px-4 py-3 text-text placeholder:text-muted/70 focus:border-cyan/50 focus:outline-none focus:ring-2 focus:ring-cyan/20; }
+  .label { @apply mb-2 block text-sm font-medium text-text; }
+  .th { @apply px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-muted; }
+  .td { @apply px-4 py-3 text-sm; }
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, rgb(var(--electric)), rgb(var(--cyan)));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.bg-hero-radial {
+  background:
+    radial-gradient(ellipse at top, var(--hero-glow-a), transparent 55%),
+    radial-gradient(ellipse at bottom right, var(--hero-glow-b), transparent 45%);
+}
+
+.hero-grid {
+  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
